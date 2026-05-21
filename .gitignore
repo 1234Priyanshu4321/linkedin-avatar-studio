@@ -1,5 +1,19 @@
-venv
-__pycache__
-node_modules
-
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+venv/
 .env
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.zip
+*.log

@@ -17,9 +17,9 @@ app.add_middleware(
 )
 
 STYLE_PROMPTS = {
-    "professional": "professional LinkedIn headshot portrait, wearing a sharp business suit, neutral grey background, studio lighting, photorealistic, 4k, sharp focus",
-    "creative": "creative professional portrait, warm bokeh background, smart casual attire, vibrant editorial lighting, photorealistic, modern",
-    "minimal": "minimalist portrait, clean white background, soft natural window light, simple attire, crisp, photorealistic, understated",
+    "professional": "professional LinkedIn headshot portrait of this person, sharp business suit, neutral grey background, studio lighting, photorealistic, 4k, sharp focus, preserve facial features",
+    "creative": "creative professional portrait of this person, warm bokeh background, smart casual attire, vibrant editorial lighting, photorealistic, modern, preserve facial features",
+    "minimal": "minimalist portrait of this person, clean white background, soft natural window light, simple attire, crisp, photorealistic, preserve facial features",
 }
 
 NEGATIVE_PROMPT = (
@@ -46,19 +46,16 @@ async def generate_avatar(
 
     try:
         output = replicate.run(
-            "zsxkib/instant-id",
+            "bytedance/seedream-5-lite",
             input={
                 "prompt": STYLE_PROMPTS[style],
-                "negative_prompt": NEGATIVE_PROMPT,
-                "image": image_uri,
-                "num_outputs": 1,
-                "num_inference_steps": 30,
-                "guidance_scale": 5,
-                "ip_adapter_scale": 0.8,
-                "controlnet_conditioning_scale": 0.8,
+                "image_input": [image_uri],   # reference image — informs face/style
+                "size": "1K",
+                "aspect_ratio": "1:1",
             },
         )
-        result_url = str(output[0])
+        # seedream returns a single URL string
+        result_url = str(output)
         return {"url": result_url, "style": style}
     except Exception as e:
         print(f"REPLICATE ERROR: {e}")
